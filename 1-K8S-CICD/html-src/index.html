@@ -1,36 +1,492 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MTL VPN</title>
-    <link rel="stylesheet" href="style.css">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Harman's Machinery Analysis</title>
+    <meta name="description" content="Predictive maintenance web application using vibration analysis for rotating and moving machinery." />
+    <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <div class="wrapper">
-        <form action="">
-            <h1>Login</h1>
-            <div class="input-box">
-                <input type="text" placeholder="Username" required>
-                <i class='bx bxs-user'></i>
+    <header class="site-header">
+        <div class="container nav-row">
+            <div class="brand">Harman's Machinery Analysis</div>
+            <nav class="nav-links">
+                <a href="#platform">Platform</a>
+                <a href="#toolkit">Algorithms</a>
+                <a href="#analysis">Sandbox</a>
+                <a href="#dashboard">Dashboard</a>
+                <a href="#alerts">Alerts</a>
+            </nav>
+            <div class="nav-actions">
+                <a class="btn btn-outline" href="#analysis">Explore Sandbox</a>
+                <a class="btn btn-primary" href="#cta">Request Demo</a>
             </div>
-            <div class="input-box">
-                <input type="password" placeholder="password" required>
-                <i class='bx bxs-lock-alt' ></i>
+        </div>
+        <div class="container hero">
+            <div class="hero-content">
+                <p class="eyebrow">Predictive maintenance for rotating assets</p>
+                <h1>Detect early faults with vibration intelligence.</h1>
+                <p class="lead">
+                    Harman's Machinery Analysis turns raw vibration data into actionable
+                    insights for pumps, compressors, fans, conveyors, and critical rotating
+                    machinery. Use spectral analytics, fault frequency mapping, and trend
+                    forecasting to plan maintenance before downtime hits.
+                </p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="#dashboard">View Live Dashboard</a>
+                    <a class="btn btn-outline" href="#toolkit">See Algorithm Toolkit</a>
+                </div>
+                <div class="hero-stats">
+                    <div>
+                        <h3>2,400+</h3>
+                        <p>Assets monitored</p>
+                    </div>
+                    <div>
+                        <h3>30%</h3>
+                        <p>Average downtime reduction</p>
+                    </div>
+                    <div>
+                        <h3>24/7</h3>
+                        <p>Condition monitoring</p>
+                    </div>
+                </div>
             </div>
-            <div class="remember-forgot">
-                <label><input type="checkbox"> Remember me</label>
-                <a href="#">Forget Password</a>
+            <div class="hero-panel">
+                <div class="signal-card">
+                    <div class="signal-header">
+                        <h3>Live Spectrum Snapshot</h3>
+                        <span class="tag">Compressor A-14</span>
+                    </div>
+                    <svg viewBox="0 0 400 140" role="img" aria-label="Vibration spectrum visualization">
+                        <polyline
+                            points="0,100 20,95 40,110 60,60 80,80 100,40 120,90 140,30 160,70 180,50 200,85 220,35 240,80 260,45 280,95 300,65 320,105 340,55 360,120 380,90 400,110"
+                            fill="none"
+                            stroke="url(#lineGradient)"
+                            stroke-width="4"
+                        />
+                        <defs>
+                            <linearGradient id="lineGradient" x1="0" x2="1">
+                                <stop offset="0%" stop-color="#22d3ee" />
+                                <stop offset="100%" stop-color="#4f46e5" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div class="signal-meta">
+                        <span>Overall: 6.2 mm/s</span>
+                        <span>Peak: 29.8 Hz</span>
+                        <span>Alarm: Early</span>
+                    </div>
+                </div>
+                <div class="panel-grid">
+                    <div class="panel-card">
+                        <h4>Detected Faults</h4>
+                        <p>Bearing outer race, lubrication starvation</p>
+                    </div>
+                    <div class="panel-card">
+                        <h4>Remaining Useful Life</h4>
+                        <p>48 days (confidence 92%)</p>
+                    </div>
+                    <div class="panel-card">
+                        <h4>Next Action</h4>
+                        <p>Schedule borescope inspection within 7 days.</p>
+                    </div>
+                </div>
             </div>
-            <button type="submit" class="btn">Login</button>
-            
-            <div class="register-link">
-                <p>Dont have an account? <a href="#">Register</a></p>
+        </div>
+    </header>
+
+    <main>
+        <section class="section" id="platform">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">Platform overview</p>
+                    <h2>Connect sensors, analyze vibration, and plan maintenance.</h2>
+                    <p>
+                        Harman's Machinery Analysis provides a full predictive maintenance
+                        workflow from data ingestion to actionable work orders. It is built
+                        for manufacturing teams managing rotating and moving machinery at scale.
+                    </p>
+                </div>
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>Edge ingestion</h3>
+                        <p>
+                            Stream high-frequency vibration data (1-50 kHz) from accelerometers,
+                            proximity probes, and velocity sensors with secure edge buffering.
+                        </p>
+                        <ul>
+                            <li>MQTT, OPC-UA, Modbus gateways</li>
+                            <li>Automated sensor calibration checks</li>
+                            <li>Contextual operating state tagging</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Vibration analytics engine</h3>
+                        <p>
+                            Run time- and frequency-domain algorithms to find imbalance,
+                            misalignment, bearing wear, and gear mesh faults.
+                        </p>
+                        <ul>
+                            <li>FFT, envelope, and order tracking</li>
+                            <li>Fault frequency mapping library</li>
+                            <li>Trend forecasting and alarm logic</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Maintenance orchestration</h3>
+                        <p>
+                            Convert diagnostics into work orders and risk-aware schedules
+                            so teams can plan outages with confidence.
+                        </p>
+                        <ul>
+                            <li>CMMS integration and spare parts readiness</li>
+                            <li>Risk scoring by asset criticality</li>
+                            <li>Automated inspection playbooks</li>
+                        </ul>
+                    </div>
+                </div>
             </div>
-        </form>
-    </div>
-    
+        </section>
+
+        <section class="section section-alt" id="toolkit">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">Algorithm toolkit</p>
+                    <h2>Vibration analysis algorithms tuned for rotating machinery.</h2>
+                </div>
+                <div class="toolkit-grid">
+                    <div class="toolkit-card">
+                        <h3>FFT Spectrum</h3>
+                        <p>Isolate 1x, 2x, and harmonics to detect imbalance or misalignment.</p>
+                    </div>
+                    <div class="toolkit-card">
+                        <h3>Envelope Analysis</h3>
+                        <p>Extract bearing fault frequencies and early-stage lubrication issues.</p>
+                    </div>
+                    <div class="toolkit-card">
+                        <h3>Order Tracking</h3>
+                        <p>Normalize spectra to speed changes in variable-speed equipment.</p>
+                    </div>
+                    <div class="toolkit-card">
+                        <h3>Time Synchronous Averaging</h3>
+                        <p>Reveal gear mesh faults and recurring impact events.</p>
+                    </div>
+                    <div class="toolkit-card">
+                        <h3>Kurtosis & Crest Factor</h3>
+                        <p>Quantify impact severity for early fault detection.</p>
+                    </div>
+                    <div class="toolkit-card">
+                        <h3>Trend Forecasting</h3>
+                        <p>Predict remaining useful life using historical vibration baselines.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="analysis">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">Vibration analysis sandbox</p>
+                    <h2>Simulate a vibration signature and see health metrics update.</h2>
+                </div>
+                <div class="sandbox-grid">
+                    <form class="sandbox-form">
+                        <label>
+                            Asset type
+                            <select>
+                                <option>Process pump</option>
+                                <option>Industrial fan</option>
+                                <option>Compressor</option>
+                                <option>Gearbox</option>
+                                <option>Conveyor drive</option>
+                            </select>
+                        </label>
+                        <label>
+                            Sensor location
+                            <select>
+                                <option>Drive-end bearing</option>
+                                <option>Non-drive bearing</option>
+                                <option>Gearbox casing</option>
+                                <option>Motor housing</option>
+                            </select>
+                        </label>
+                        <label>
+                            Rotor speed (RPM)
+                            <input id="rpm" type="range" min="600" max="3600" step="50" value="1800" />
+                            <span class="range-output"><span id="rpm-value">1800</span> RPM</span>
+                        </label>
+                        <label>
+                            Velocity amplitude (mm/s)
+                            <input id="amplitude" type="range" min="1" max="20" step="0.5" value="6" />
+                            <span class="range-output"><span id="amplitude-value">6</span> mm/s</span>
+                        </label>
+                        <label>
+                            Impact severity
+                            <input id="impact" type="range" min="1" max="5" step="1" value="2" />
+                            <span class="range-output">Impact index: <span id="impact-value">2</span>/5</span>
+                        </label>
+                        <button class="btn btn-primary" type="button" id="run-analysis">Run Analysis</button>
+                        <p class="helper">Metrics update locally without uploading data.</p>
+                    </form>
+                    <div class="sandbox-results">
+                        <div class="result-card">
+                            <h3>Health Score</h3>
+                            <div class="score" id="health-score" data-state="stable">86</div>
+                            <p id="health-label">Stable</p>
+                        </div>
+                        <div class="result-grid">
+                            <div>
+                                <h4>RMS Velocity</h4>
+                                <p><span id="rms-value">4.2</span> mm/s</p>
+                            </div>
+                            <div>
+                                <h4>Kurtosis</h4>
+                                <p><span id="kurtosis-value">3.1</span></p>
+                            </div>
+                            <div>
+                                <h4>Crest Factor</h4>
+                                <p><span id="crest-value">3.7</span></p>
+                            </div>
+                            <div>
+                                <h4>Dominant Peaks</h4>
+                                <p id="peak-value">30.0 Hz (1x), 60.0 Hz (2x)</p>
+                            </div>
+                        </div>
+                        <div class="recommendation">
+                            <h4>Recommended Action</h4>
+                            <p id="recommendation-text">Continue monitoring with weekly spectra.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-alt" id="dashboard">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">Asset health dashboard</p>
+                    <h2>Track condition, risk, and maintenance actions in one place.</h2>
+                </div>
+                <div class="table-card">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Asset</th>
+                                <th>Line</th>
+                                <th>RPM</th>
+                                <th>Last vibration</th>
+                                <th>Health score</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Compressor A-14</td>
+                                <td>Packaging</td>
+                                <td>1,800</td>
+                                <td>6.2 mm/s</td>
+                                <td>82</td>
+                                <td><span class="status status-warning">Early Warning</span></td>
+                            </tr>
+                            <tr>
+                                <td>Cooling Fan B-02</td>
+                                <td>Utilities</td>
+                                <td>1,200</td>
+                                <td>3.1 mm/s</td>
+                                <td>91</td>
+                                <td><span class="status status-stable">Stable</span></td>
+                            </tr>
+                            <tr>
+                                <td>Gearbox C-07</td>
+                                <td>Assembly</td>
+                                <td>2,450</td>
+                                <td>9.4 mm/s</td>
+                                <td>61</td>
+                                <td><span class="status status-attention">Monitor</span></td>
+                            </tr>
+                            <tr>
+                                <td>Pump D-21</td>
+                                <td>Process</td>
+                                <td>3,200</td>
+                                <td>12.8 mm/s</td>
+                                <td>44</td>
+                                <td><span class="status status-critical">Critical</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="workflow-grid">
+                    <div class="workflow-step">
+                        <span class="step-number">1</span>
+                        <h3>Collect</h3>
+                        <p>Capture vibration, temperature, and operating state in real time.</p>
+                    </div>
+                    <div class="workflow-step">
+                        <span class="step-number">2</span>
+                        <h3>Analyze</h3>
+                        <p>Apply FFT, envelope, and order tracking on each asset profile.</p>
+                    </div>
+                    <div class="workflow-step">
+                        <span class="step-number">3</span>
+                        <h3>Diagnose</h3>
+                        <p>Map faults to bearings, gears, or misalignment signatures.</p>
+                    </div>
+                    <div class="workflow-step">
+                        <span class="step-number">4</span>
+                        <h3>Plan</h3>
+                        <p>Generate work orders and align schedules with production goals.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="alerts">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">Alerts and recommendations</p>
+                    <h2>Prioritize maintenance with clear, actionable guidance.</h2>
+                </div>
+                <div class="alert-grid">
+                    <div class="alert-card">
+                        <div>
+                            <h3>Compressor A-14</h3>
+                            <p>Bearing outer race defect progressing. Spectral energy rising 18% weekly.</p>
+                        </div>
+                        <span class="status status-warning">Schedule inspection</span>
+                    </div>
+                    <div class="alert-card">
+                        <div>
+                            <h3>Pump D-21</h3>
+                            <p>Severe imbalance detected at 1x with elevated RMS and crest factor.</p>
+                        </div>
+                        <span class="status status-critical">Plan shutdown</span>
+                    </div>
+                    <div class="alert-card">
+                        <div>
+                            <h3>Gearbox C-07</h3>
+                            <p>Gear mesh sidebands indicate misalignment. Verify coupling alignment.</p>
+                        </div>
+                        <span class="status status-attention">Monitor closely</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section cta" id="cta">
+            <div class="container cta-content">
+                <div>
+                    <h2>Bring predictive maintenance to every line.</h2>
+                    <p>
+                        Launch Harman's Machinery Analysis with your existing sensors, or
+                        deploy new vibration monitoring within days. Get tailored onboarding,
+                        asset libraries, and analytics dashboards for your plant.
+                    </p>
+                </div>
+                <div class="cta-actions">
+                    <a class="btn btn-primary" href="#">Book a walkthrough</a>
+                    <a class="btn btn-outline" href="#">Download sample report</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div>
+                <h3>Harman's Machinery Analysis</h3>
+                <p>Predictive maintenance platform for vibration-driven insights.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#platform">Platform</a>
+                <a href="#toolkit">Algorithms</a>
+                <a href="#analysis">Sandbox</a>
+                <a href="#dashboard">Dashboard</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const rpmInput = document.getElementById("rpm");
+        const amplitudeInput = document.getElementById("amplitude");
+        const impactInput = document.getElementById("impact");
+        const runButton = document.getElementById("run-analysis");
+
+        const rpmValue = document.getElementById("rpm-value");
+        const amplitudeValue = document.getElementById("amplitude-value");
+        const impactValue = document.getElementById("impact-value");
+        const rmsValue = document.getElementById("rms-value");
+        const kurtosisValue = document.getElementById("kurtosis-value");
+        const crestValue = document.getElementById("crest-value");
+        const peakValue = document.getElementById("peak-value");
+        const healthScore = document.getElementById("health-score");
+        const healthLabel = document.getElementById("health-label");
+        const recommendationText = document.getElementById("recommendation-text");
+
+        const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+        const formatNumber = (value, decimals = 1) => Number(value).toFixed(decimals);
+
+        const updateMetrics = () => {
+            const rpm = Number(rpmInput.value);
+            const amplitude = Number(amplitudeInput.value);
+            const impact = Number(impactInput.value);
+
+            rpmValue.textContent = rpm;
+            amplitudeValue.textContent = formatNumber(amplitude, 1);
+            impactValue.textContent = impact;
+
+            const impactFactor = 1 + (impact - 1) * 0.22;
+            const rms = (amplitude / Math.sqrt(2)) * impactFactor;
+            const kurtosis = 2.4 + impact * 0.55 + amplitude * 0.04;
+            const crest = 2.8 + impact * 0.35 + amplitude * 0.03;
+            const baseFreq = rpm / 60;
+            const bearingFreq = baseFreq * (2.6 + impact * 0.2);
+
+            rmsValue.textContent = formatNumber(rms, 2);
+            kurtosisValue.textContent = formatNumber(kurtosis, 2);
+            crestValue.textContent = formatNumber(crest, 2);
+            peakValue.textContent = `${formatNumber(baseFreq, 1)} Hz (1x), ${formatNumber(
+                baseFreq * 2,
+                1
+            )} Hz (2x), ${formatNumber(bearingFreq, 1)} Hz (bearing)`;
+
+            const rawScore = 100 - amplitude * 2.4 - impact * 6 - (rpm > 3000 ? 6 : 0);
+            const score = Math.round(clamp(rawScore, 12, 98));
+            healthScore.textContent = score;
+
+            let state = "stable";
+            let label = "Stable";
+            let recommendation = "Continue monitoring with weekly spectra.";
+
+            if (score <= 40) {
+                state = "critical";
+                label = "Critical";
+                recommendation =
+                    "Plan a controlled shutdown within 7 days and prepare bearing replacement.";
+            } else if (score <= 60) {
+                state = "risk";
+                label = "At Risk";
+                recommendation =
+                    "Schedule targeted inspection and order spares for the next outage window.";
+            } else if (score <= 80) {
+                state = "monitor";
+                label = "Monitor";
+                recommendation =
+                    "Increase collection frequency and confirm alignment at next shift change.";
+            }
+
+            healthScore.setAttribute("data-state", state);
+            healthLabel.textContent = label;
+            recommendationText.textContent = recommendation;
+        };
+
+        [rpmInput, amplitudeInput, impactInput].forEach((input) => {
+            input.addEventListener("input", updateMetrics);
+        });
+
+        runButton.addEventListener("click", updateMetrics);
+        updateMetrics();
+    </script>
 </body>
 </html>
